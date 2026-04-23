@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Multi-Agent AI System",
+			"type": "shell",
+			"command": "cd \"c:\\Projects\\Multi AI Agent\" && \".venv\\Scripts\\python.exe\" -m src",
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Multi-Agent AI Server",
+			"type": "shell",
+			"command": "cd \"c:\\Projects\\Multi AI Agent\" && \".venv\\Scripts\\python.exe\" -m src",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

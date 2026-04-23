@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-surface: #0a0a0f;
+    --color-surface-raised: #12121a;
+    --color-surface-overlay: #1a1a26;
+    --color-border: #2a2a3a;
+    --color-border-subtle: #1e1e2e;
+  }
+
+  body {
+    background: var(--color-surface);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[#12121a]/80 backdrop-blur-xl border border-[#2a2a3a] rounded-xl;
+  }
+
+  .glass-panel-hover {
+    @apply glass-panel transition-all duration-200 hover:border-brand-500/30 hover:bg-[#16162a]/80;
+  }
+
+  .input-dark {
+    @apply bg-[#0e0e16] border border-[#2a2a3a] rounded-lg px-4 py-3 text-gray-100
+           placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40
+           focus:border-brand-500/50 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium px-5 py-2.5
+           rounded-lg transition-all duration-200 disabled:opacity-40
+           disabled:cursor-not-allowed shadow-lg shadow-brand-600/20
+           hover:shadow-brand-500/30 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-gray-200 hover:bg-white/5 px-3 py-2
+           rounded-lg transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .badge-red {
+    @apply badge bg-red-500/15 text-red-400 border border-red-500/20;
+  }
+
+  .badge-yellow {
+    @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/20;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/20;
+  }
+
+  .badge-purple {
+    @apply badge bg-purple-500/15 text-purple-400 border border-purple-500/20;
+  }
+
+  /* Animated gradient background */
+  .gradient-bg {
+    background: linear-gradient(135deg, #0a0a0f 0%, #12121a 50%, #0d0d18 100%);
+  }
+
+  /* Glow effect */
+  .glow-sm {
+    box-shadow: 0 0 15px -3px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Markdown content styles */
+  .prose-dark {
+    @apply text-gray-300 leading-relaxed;
+  }
+  .prose-dark h1,
+  .prose-dark h2,
+  .prose-dark h3 {
+    @apply text-gray-100 font-semibold mt-4 mb-2;
+  }
+  .prose-dark h1 { @apply text-xl; }
+  .prose-dark h2 { @apply text-lg; }
+  .prose-dark h3 { @apply text-base; }
+  .prose-dark p { @apply mb-3; }
+  .prose-dark ul,
+  .prose-dark ol { @apply pl-5 mb-3 space-y-1; }
+  .prose-dark ul { @apply list-disc; }
+  .prose-dark ol { @apply list-decimal; }
+  .prose-dark li { @apply text-gray-300; }
+  .prose-dark code {
+    @apply bg-[#1e1e2e] text-brand-300 px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  .prose-dark pre {
+    @apply bg-[#0e0e16] border border-[#2a2a3a] rounded-lg p-4 overflow-x-auto mb-3;
+  }
+  .prose-dark pre code {
+    @apply bg-transparent px-0 py-0;
+  }
+  .prose-dark blockquote {
+    @apply border-l-2 border-brand-500/40 pl-4 italic text-gray-400 my-3;
+  }
+  .prose-dark a {
+    @apply text-brand-400 hover:text-brand-300 underline;
+  }
+  .prose-dark strong {
+    @apply text-gray-100 font-semibold;
+  }
+  .prose-dark table {
+    @apply w-full border-collapse mb-3;
+  }
+  .prose-dark th {
+    @apply bg-[#1e1e2e] text-gray-200 text-left px-3 py-2 border border-[#2a2a3a] text-sm;
+  }
+  .prose-dark td {
+    @apply px-3 py-2 border border-[#2a2a3a] text-sm;
+  }
+}
+
+/* Pipeline step animation */
+@keyframes stepPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+}
+.step-active {
+  animation: stepPulse 2s infinite;
+}
